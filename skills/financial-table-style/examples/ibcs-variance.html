@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11 月经营损益</title>
+<style>
+:root { color-scheme: light; font: 16px/1.5 system-ui, "Microsoft YaHei", sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: #16191c; }
+main { margin: 2.5rem auto; width: min(calc(100% - 2rem), 62rem); }
+h1 { margin: 0; font-size: clamp(1.55rem, 4vw, 2.2rem); }
+.unit { margin: .2rem 0 1.3rem; color: #535d65; font-size: .9rem; }
+.frame { overflow: auto; margin: .75rem 0; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { padding: .52rem .75rem; }
+th[scope="row"] { text-align: left; }
+td { text-align: right; white-space: nowrap; }
+.notes { color: #535d65; font-size: .9rem; }
+.ibcs { min-width: 42rem; }
+.ibcs thead { border-bottom: 2px solid #16191c; }
+.ibcs th:first-child { min-width: 8rem; }
+.ibcs tbody tr { border-bottom: 1px solid #e8ebed; }
+.ibcs .detail th { padding-left: 1.7rem; font-weight: 400; }
+.ibcs .total { border-block: 2px solid #16191c; background: #f1f3f4; font-weight: 700; }
+.ibcs .variance { display: grid; grid-template-columns: minmax(4.2rem, 1fr) 4.15rem; gap: .4rem; align-items: center; color: #535d65; }
+.ibcs .favorable, .notes .favorable { color: #197749; }
+.ibcs .unfavorable, .notes .unfavorable { color: #b93435; }
+.ibcs .plot { position: relative; height: 1rem; }
+.ibcs .plot::before { position: absolute; inset: 0 auto 0 50%; width: 4px; transform: translateX(-50%); border-inline: 1px solid #c9cdd0; content: ""; }
+.ibcs .mark { position: absolute; top: 50%; width: var(--size, 0%); height: .6rem; transform: translateY(-50%); background: currentColor; }
+.ibcs .negative .mark { right: 50%; }
+.ibcs .positive .mark { left: 50%; }
+.ibcs .pin .mark { height: 2px; }
+.ibcs .pin .mark::after { position: absolute; top: 50%; width: .37rem; height: .37rem; transform: translateY(-50%); border-radius: 50%; background: currentColor; content: ""; }
+.ibcs .pin.negative .mark::after { left: -.185rem; }
+.ibcs .pin.positive .mark::after { right: -.185rem; }
+</style>
+</head>
+<body>
+<main>
+<h1 id="heading">11 月经营损益</h1>
+<p class="unit">人民币万元 · 虚构数据</p>
+<p>毛利低于预算 10 万元，直接材料成本低于预算 30 万元。</p>
+<div class="frame" role="region" aria-labelledby="heading" tabindex="0">
+<table class="ibcs" aria-label="11 月实际与预算偏差">
+<thead><tr><th scope="col">项目</th><th scope="col">■ 实际</th><th scope="col">□ 预算</th><th scope="col">差额（万元）</th><th scope="col">差异率</th></tr></thead>
+<tbody>
+<tr class="major"><th scope="row">营业收入</th><td>1,180</td><td>1,200</td><td><span class="variance unfavorable"><span class="plot negative" aria-hidden="true" style="--size:33.3333%"><span class="mark"></span></span><span>−20</span></span></td><td><span class="variance unfavorable"><span class="plot negative pin" aria-hidden="true" style="--size:8.8889%"><span class="mark"></span></span><span>−1.7%</span></span></td></tr>
+<tr class="major"><th scope="row">营业成本</th><td>905</td><td>915</td><td><span class="variance favorable"><span class="plot negative" aria-hidden="true" style="--size:16.6667%"><span class="mark"></span></span><span>−10</span></span></td><td><span class="variance favorable"><span class="plot negative pin" aria-hidden="true" style="--size:5.8288%"><span class="mark"></span></span><span>−1.1%</span></span></td></tr>
+<tr class="detail"><th scope="row">直接材料</th><td>620</td><td>650</td><td><span class="variance favorable"><span class="plot negative" aria-hidden="true" style="--size:50.0000%"><span class="mark"></span></span><span>−30</span></span></td><td><span class="variance favorable"><span class="plot negative pin" aria-hidden="true" style="--size:24.6154%"><span class="mark"></span></span><span>−4.6%</span></span></td></tr>
+<tr class="detail"><th scope="row">直接人工</th><td>175</td><td>160</td><td><span class="variance unfavorable"><span class="plot positive" aria-hidden="true" style="--size:25.0000%"><span class="mark"></span></span><span>+15</span></span></td><td><span class="variance unfavorable"><span class="plot positive pin" aria-hidden="true" style="--size:50.0000%"><span class="mark"></span></span><span>+9.4%</span></span></td></tr>
+<tr class="detail"><th scope="row">制造费用</th><td>110</td><td>105</td><td><span class="variance unfavorable"><span class="plot positive" aria-hidden="true" style="--size:8.3333%"><span class="mark"></span></span><span>+5</span></span></td><td><span class="variance unfavorable"><span class="plot positive pin" aria-hidden="true" style="--size:25.3968%"><span class="mark"></span></span><span>+4.8%</span></span></td></tr>
+<tr class="total"><th scope="row">毛利</th><td>275</td><td>285</td><td><span class="variance unfavorable"><span class="plot negative" aria-hidden="true" style="--size:16.6667%"><span class="mark"></span></span><span>−10</span></span></td><td><span class="variance unfavorable"><span class="plot negative pin" aria-hidden="true" style="--size:18.7135%"><span class="mark"></span></span><span>−3.5%</span></span></td></tr>
+</tbody>
+</table>
+</div>
+<p class="notes"><strong class="favorable">绿色有利于毛利</strong> · <strong class="unfavorable">红色不利于毛利</strong>。差额 = 实际 − 预算，差异率 = 差额 ÷ 预算。</p>
+</main>
+</body>
+</html>

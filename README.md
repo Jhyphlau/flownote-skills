@@ -36,7 +36,11 @@ git clone https://github.com/Jhyphlau/flownote-skills.git
 
 ## 独立技能
 
-[财务表格样式](skills/financial-table-style/SKILL.md)适用于预算表、费用明细和多期对比表，可生成离线 HTML 或原生 Excel。将该目录加入你的 Agent 技能目录后，可直接调用该技能。也可以下载[虚构预算样表](skills/financial-table-style/examples/budget.html)在浏览器查看。
+[财务表格样式](skills/financial-table-style/SKILL.md)可生成离线 HTML 或原生 Excel。将该目录加入 Agent 技能目录后，可以按用途选用样式。
+
+- [Apple 财报](skills/financial-table-style/examples/budget.html)适用于财报、预算和费用明细。
+- [IBCS 预算偏差](skills/financial-table-style/examples/ibcs-variance.html)用红绿条形展示差额方向和业务影响。
+- [Anthropic 财务建模](skills/financial-table-style/examples/anthropic-modeling.html)用文字颜色区分预测假设、跨表引用和计算结果。
 
 ## 使用前知道这些边界
 

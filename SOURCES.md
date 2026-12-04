@@ -21,3 +21,6 @@ Task 2 随候选加入 `NOTICE.md`，逐字保留 ah 与 lijigang 固定版本�
 ## 财务表格样式
 
 财务表格样式取自本项目维护者的 FLOWnote 样式研究。项目配色、尺寸与表格层级参考 [Apple FY26 Q4 合并财务报表](https://www.apple.com/newsroom/pdfs/fy2026q4/FY26_Q4_Consolidated_Financial_Statements.pdf)，文档结构参考 [Refero 的 DESIGN.md 示例](https://styles.refero.design/ai-agents/design-md-examples)。随技能提供的预算样例使用虚构数据。
+
+- IBCS 预算偏差的差额、零轴和颜色约定参考 [IBCS 表格示例 T01](https://www.ibcs.com/resource/table-template-01/)及[差异规则](https://www.ibcs.com/standards/page/2/)。
+- Anthropic 财务建模的分区和字体用色参考 [Anthropic DCF 财务建模指南](https://github.com/anthropics/financial-services/blob/main/plugins/vertical-plugins/financial-analysis/skills/dcf-model/SKILL.md)。两种样式的 HTML 和表格数据为本项目编写。

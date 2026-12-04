@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>滚动经营预测</title>
+<style>
+:root { color-scheme: light; font: 16px/1.5 system-ui, "Microsoft YaHei", sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: #16191c; }
+main { margin: 2.5rem auto; width: min(calc(100% - 2rem), 62rem); }
+h1 { margin: 0; font-size: clamp(1.55rem, 4vw, 2.2rem); }
+.unit { margin: .2rem 0 1.3rem; color: #535d65; font-size: .9rem; }
+.frame { overflow: auto; margin: .75rem 0; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { padding: .52rem .75rem; }
+th[scope="row"] { text-align: left; }
+td { text-align: right; white-space: nowrap; }
+.notes { color: #535d65; font-size: .9rem; }
+.model { min-width: 34rem; border: 2px solid #1f4e79; color: #000; }
+.model caption { background: #1f4e79; color: #fff; text-align: left; font-weight: 700; padding: .48rem .75rem; }
+.model thead { background: #d9e1f2; }
+.model th:first-child { width: 41%; min-width: 10rem; text-align: left; }
+.model td, .model th:not(:first-child) { width: 19.67%; }
+.model th[scope="row"] { font-weight: 400; }
+.model .input { background: #f2f2f2; color: #0000ff; }
+.model .linked { color: #008000; }
+.model .subtotal { border-top: 1px solid #1f4e79; }
+.model .output { background: #bdd7ee; }
+.model .subtotal th, .model .output th, .model .output td { font-weight: 700; }
+.model .subtotal + .output { border-top: 1px solid #1f4e79; }
+</style>
+</head>
+<body>
+<main>
+<h1>滚动经营预测</h1>
+<p class="unit">以 11 月实际为基期 · 人民币万元 · 虚构数据</p>
+<div class="frame" role="region" aria-label="关键假设" tabindex="0">
+<table class="model">
+<caption>关键假设</caption>
+<thead><tr><th scope="col">假设项目</th><th scope="col">12 月预测</th><th scope="col">1 月预测</th></tr></thead>
+<tbody>
+<tr><th scope="row">营业收入环比增速</th><td class="input">6.0%</td><td class="input">5.0%</td></tr>
+<tr><th scope="row">直接材料占收入</th><td class="input">51.5%</td><td class="input">50.0%</td></tr>
+<tr><th scope="row">直接人工占收入</th><td class="input">14.5%</td><td class="input">14.0%</td></tr>
+<tr><th scope="row">制造费用占收入</th><td class="input">9.0%</td><td class="input">9.0%</td></tr>
+</tbody>
+</table>
+</div>
+<div class="frame" role="region" aria-label="经营结果预测" tabindex="0">
+<table class="model">
+<caption>经营结果预测</caption>
+<thead><tr><th scope="col">损益项目</th><th scope="col">11 月实际</th><th scope="col">12 月预测</th><th scope="col">1 月预测</th></tr></thead>
+<tbody>
+<tr class="detail"><th scope="row">营业收入</th><td class="linked">1,180</td><td>1,251</td><td>1,314</td></tr>
+<tr class="detail"><th scope="row">直接材料</th><td class="linked">620</td><td>644</td><td>657</td></tr>
+<tr class="detail"><th scope="row">直接人工</th><td class="linked">175</td><td>181</td><td>184</td></tr>
+<tr class="detail"><th scope="row">制造费用</th><td class="linked">110</td><td>113</td><td>118</td></tr>
+<tr class="subtotal"><th scope="row">营业成本</th><td>905</td><td>938</td><td>959</td></tr>
+<tr class="output"><th scope="row">毛利</th><td>275</td><td>313</td><td>355</td></tr>
+<tr class="output"><th scope="row">毛利率</th><td>23.3%</td><td>25.0%</td><td>27.0%</td></tr>
+</tbody>
+</table>
+</div>
+<p class="notes">蓝字表示可编辑假设，绿字表示跨表引用，黑字表示本表公式。金额按万元取整。</p>
+</main>
+</body>
+</html>
