@@ -17,3 +17,7 @@ Task 2 随候选加入 `NOTICE.md`，逐字保留 ah 与 lijigang 固定版本�
 核对方法：按三个固定提交分别查仓库根 LICENSE、Git tree 中目标目录及独立 LICENSE，再阅读上述可定位的上游源文件。原 ah 固定提交的 16 个入口及其 93 个非英文/俄文翻译的 `bundled-skills/ah*` 普通文件均可从官方 raw 地址读取；逐文件检索 SPDX、Copyright、MIT/Apache 标题及中文许可声明，93/93 无另行声明、0 个读取失败；tree 未列出目标目录独立许可证。本地 Git 历史 `55848ba` 显示 `ah-*` → `flownote-*` 与 `ljg-*` → `flownote-*` 的重命名；`skills-lock.json` 只登记 explain/paper，不应拿它的缺项否定 ah 来源。MIT 结论只针对这些**固定上游版本**，不推及新增本地文本，也不由最新主分支倒推。`flownote-paper` 的本地 `LICENSE` 可作为随附通知，但本地文件存在不代替固定上游核验。
 
 门槛区分：本地候选构建已获批准，所有 19 项保留在目标清单中。对已核实的 ah/ljg 第三方来源，整理时记录改编并在最终派生文件保留各自 MIT 版权/许可通知。`flownote-distill` 和本地新增片段没有登记到固定第三方上游，保持来源证据边界；若后续发现真实第三方片段且许可无法核实，暂停对应正文引入并交用户决定。用户已明确选择 MIT；若后续发现未登记第三方材料，仍需核实相应权利。远端创建与推送尚未执行。
+
+## 财务表格样式
+
+财务表格样式取自本项目维护者的 FLOWnote 样式研究。项目配色、尺寸与表格层级参考 [Apple FY26 Q4 合并财务报表](https://www.apple.com/newsroom/pdfs/fy2026q4/FY26_Q4_Consolidated_Financial_Statements.pdf)，文档结构参考 [Refero 的 DESIGN.md 示例](https://styles.refero.design/ai-agents/design-md-examples)。随技能提供的预算样例使用虚构数据。

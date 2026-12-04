@@ -34,6 +34,10 @@ git clone https://github.com/Jhyphlau/flownote-skills.git
 
 克隆不等于激活。按[安装说明](docs/installation.md)把 `skills/` 中的 19 个目录放到测试知识库的 `.flownote/skills/`，再配置宿主入口。会话读取器只在复盘或沉淀会话时需要，不是日常记录的前置条件。
 
+## 独立技能
+
+[财务表格样式](skills/financial-table-style/SKILL.md)适用于预算表、费用明细和多期对比表，可生成离线 HTML 或原生 Excel。将该目录加入你的 Agent 技能目录后，可直接调用该技能。也可以下载[虚构预算样表](skills/financial-table-style/examples/budget.html)在浏览器查看。
+
 ## 使用前知道这些边界
 
 ### 需要能读写文件的 Agent
