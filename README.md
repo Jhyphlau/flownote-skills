@@ -34,6 +34,14 @@ git clone https://github.com/Jhyphlau/flownote-skills.git
 
 克隆不等于激活。按[安装说明](docs/installation.md)把 `skills/` 中的 19 个目录放到测试知识库的 `.flownote/skills/`，再配置宿主入口。会话读取器只在复盘或沉淀会话时需要，不是日常记录的前置条件。
 
+## 独立技能
+
+[财务表格样式](skills/financial-table-style/SKILL.md)可生成离线 HTML 或原生 Excel。将该目录加入 Agent 技能目录后，可以按用途选用样式。
+
+- [Apple 财报](skills/financial-table-style/examples/budget.html)适用于财报、预算和费用明细。
+- [IBCS 预算偏差](skills/financial-table-style/examples/ibcs-variance.html)用红绿条形展示差额方向和业务影响。
+- [Anthropic 财务建模](skills/financial-table-style/examples/anthropic-modeling.html)用文字颜色区分预测假设、跨表引用和计算结果。
+
 ## 使用前知道这些边界
 
 ### 需要能读写文件的 Agent

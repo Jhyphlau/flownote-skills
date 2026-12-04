@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阅读空间建设预算与实际支出</title>
+  <style>
+/* Apple financial statements study. See ../references/DESIGN.md for evidence and adaptations. */
+.financial-report {
+  --ft-paper: #fff;
+  --ft-ink: #000;
+  --ft-band: #efefef;
+  --ft-font: "SF Hello", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --ft-size: 14px;
+  --ft-header-size: 12px;
+  --ft-leading: 1.35;
+  --ft-pad-y: 4px;
+  --ft-pad-x: 4px;
+  --ft-indent: 24px;
+  --ft-gap: 6px;
+  --ft-section-gap: 16px;
+  --ft-rule: 1.28px;
+  --ft-double: 3.84px;
+  --ft-width: 960px;
+  --ft-min-width: 684px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--ft-width);
+  margin-inline: auto;
+  background: var(--ft-paper);
+  color: var(--ft-ink);
+  font: 400 var(--ft-size)/var(--ft-leading) var(--ft-font);
+  letter-spacing: normal;
+  font-variant-numeric: lining-nums tabular-nums;
+  color-scheme: light;
+}
+.financial-report *, .financial-report *::before, .financial-report *::after { box-sizing: border-box; }
+/* PDF metrics converted at 96 CSS px/in; not a pixel-identical font reproduction. */
+.financial-report[data-density="source"] {
+  --ft-size: 12.16px;
+  --ft-header-size: 10.56px;
+  --ft-leading: 1.2;
+  --ft-pad-y: 2.15px;
+  --ft-pad-x: 3.52px;
+  --ft-indent: 24px;
+  --ft-gap: 5.12px;
+  --ft-section-gap: 18.88px;
+  --ft-width: 684.16px;
+}
+.financial-report:lang(zh-CN) { --ft-leading: 1.6; }
+.ft-heading { margin-block-end: 20px; text-align: center; }
+.ft-company { margin: 0 0 24px; font-size: 1em; font-weight: 700; }
+.ft-title { margin: 0; font-size: 1em; font-weight: 700; line-height: 1.3; }
+.ft-unit { margin: 2px 0 0; font-size: 1em; font-weight: 400; }
+.ft-scroll { overflow-x: auto; overscroll-behavior-inline: contain; }
+.ft-scroll:focus-visible { outline: 2px solid var(--ft-ink); outline-offset: 4px; }
+.ft-table { width: 100%; min-width: var(--ft-min-width); table-layout: fixed; border-collapse: collapse; border: 0; }
+.ft-table caption { text-align: left; margin-block-end: 10px; font-size: .9em; }
+.ft-table col.ft-label-col { width: 48.08%; }
+.ft-table.ft-two-periods col.ft-label-col { width: 72.08%; }
+.ft-table :is(th, td) { padding: 0; border: 0; vertical-align: bottom; font-size: inherit; font-weight: 400; }
+.ft-table thead th { font-size: var(--ft-header-size); font-weight: 700; text-align: center; }
+.ft-period { display: block; margin-inline-start: var(--ft-gap); padding: 3px 2px; border-bottom: var(--ft-rule) solid var(--ft-ink); line-height: 1.1; }
+.ft-table thead tr:last-child .ft-period { margin-bottom: 4px; }
+.ft-table tbody th { text-align: left; overflow-wrap: anywhere; }
+.ft-label { display: block; padding: var(--ft-pad-y) var(--ft-pad-x); }
+.ft-table tr.ft-indent-1 .ft-label { padding-inline-start: calc(var(--ft-pad-x) + var(--ft-indent)); }
+.ft-table tr.ft-indent-2 .ft-label { padding-inline-start: calc(var(--ft-pad-x) + 2 * var(--ft-indent)); }
+.ft-table tr.ft-indent-3 .ft-label { padding-inline-start: calc(var(--ft-pad-x) + 3 * var(--ft-indent)); }
+/* Explicit bands keep section labels and spacer rows from shifting stripe parity. */
+.ft-table tr.ft-band { background: var(--ft-band); }
+.ft-table tr.ft-section > * { padding-top: var(--ft-section-gap); }
+.ft-table tr.ft-major .ft-label { font-weight: 700; text-align: center; }
+.ft-value {
+  display: grid;
+  grid-template-columns: 1ch minmax(0, 1fr);
+  column-gap: 2px;
+  margin-inline-start: var(--ft-gap);
+  padding: var(--ft-pad-y) 0;
+  white-space: nowrap;
+  text-align: right;
+}
+.ft-currency { text-align: left; }
+.ft-number { white-space: nowrap; }
+/* Reserve the closing parenthesis width in positive values to align digit endings. */
+.ft-number:not(.ft-negative)::after { content: ")"; visibility: hidden; }
+/* Rules belong to numeric spans, not the full row or its label. */
+.ft-table tr.ft-subtotal .ft-value { border-top: var(--ft-rule) solid var(--ft-ink); }
+.ft-table tr.ft-result .ft-value { border-top: var(--ft-rule) solid var(--ft-ink); border-bottom: var(--ft-rule) solid var(--ft-ink); }
+.ft-table tr.ft-total .ft-value { border-top: var(--ft-rule) solid var(--ft-ink); border-bottom: var(--ft-double) double var(--ft-ink); }
+.ft-footnote { margin: 14px 0 0; font-size: .9em; }
+.ft-table sup { font-size: .65em; vertical-align: super; }
+@media print {
+  .financial-report { --ft-size: 9.12pt; --ft-header-size: 7.92pt; --ft-leading: 1.2; --ft-pad-y: 1.61pt; --ft-rule: .96pt; --ft-double: 2.88pt; --ft-gap: 3.84pt; --ft-min-width: 0; max-width: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .financial-report[data-density="source"] { --ft-size: 9.12pt; --ft-header-size: 7.92pt; --ft-pad-y: 1.61pt; }
+  .ft-scroll { overflow: visible; }
+  .ft-table { min-width: 0; }
+  .ft-table thead { display: table-header-group; }
+  .ft-table tr { break-inside: avoid; }
+  .ft-table tr.ft-section, .ft-table tr.ft-major { break-after: avoid; }
+}
+  </style>
+</head>
+<body style="margin: 0; padding: 24px 16px; background: #fff;">
+
+<section class="financial-report" lang="zh-CN">
+  <header class="ft-heading">
+    <h2 class="ft-title">阅读空间建设预算与实际支出</h2>
+    <p class="ft-unit">金额单位：人民币元 · 2026 年 10 月 · 虚构示例</p>
+  </header>
+  <div class="ft-scroll" role="region" aria-label="阅读空间建设预算与实际支出表，可横向滚动" tabindex="0">
+    <table class="ft-table ft-two-periods">
+      <colgroup><col class="ft-label-col"><col><col></colgroup>
+      <thead><tr>
+        <th scope="col"><span class="ft-label">项目</span></th>
+        <th scope="col"><span class="ft-period">预算</span></th>
+        <th scope="col"><span class="ft-period">实际</span></th>
+      </tr></thead>
+      <tbody>
+<tr class="ft-section"><th colspan="3"><span class="ft-label">设备与家具</span></th></tr>
+<tr class="ft-band ft-indent-1"><th scope="row"><span class="ft-label">书桌与收纳柜</span></th><td><span class="ft-value"><span class="ft-currency"></span><span class="ft-number">4,800.00</span></span></td><td><span class="ft-value"><span class="ft-currency"></span><span class="ft-number">4,600.00</span></span></td></tr>
+<tr class="ft-indent-1"><th scope="row"><span class="ft-label">阅读座椅</span></th><td><span class="ft-value"><span class="ft-currency"></span><span class="ft-number">2,400.00</span></span></td><td><span class="ft-value"><span class="ft-currency"></span><span class="ft-number">2,280.00</span></span></td></tr>
+<tr class="ft-band ft-indent-1"><th scope="row"><span class="ft-label">照明设备</span></th><td><span class="ft-value"><span class="ft-currency"></span><span class="ft-number">1,200.00</span></span></td><td><span class="ft-value"><span class="ft-currency"></span><span class="ft-number">1,150.00</span></span></td></tr>
+<tr class="ft-indent-2 ft-subtotal"><th scope="row"><span class="ft-label">设备与家具小计</span></th><td><span class="ft-value"><span class="ft-currency"></span><span class="ft-number">8,400.00</span></span></td><td><span class="ft-value"><span class="ft-currency"></span><span class="ft-number">8,030.00</span></span></td></tr>
+<tr class="ft-section"><th colspan="3"><span class="ft-label">图书与数字资源</span></th></tr>
+<tr class="ft-band ft-indent-1"><th scope="row"><span class="ft-label">纸质图书</span></th><td><span class="ft-value"><span class="ft-currency"></span><span class="ft-number">3,600.00</span></span></td><td><span class="ft-value"><span class="ft-currency"></span><span class="ft-number">3,480.00</span></span></td></tr>
+<tr class="ft-indent-1"><th scope="row"><span class="ft-label">阅读与笔记软件</span></th><td><span class="ft-value"><span class="ft-currency"></span><span class="ft-number">1,200.00</span></span></td><td><span class="ft-value"><span class="ft-currency"></span><span class="ft-number">1,080.00</span></span></td></tr>
+<tr class="ft-band ft-indent-1"><th scope="row"><span class="ft-label">数字期刊订阅</span></th><td><span class="ft-value"><span class="ft-currency"></span><span class="ft-number">600.00</span></span></td><td><span class="ft-value"><span class="ft-currency"></span><span class="ft-number">600.00</span></span></td></tr>
+<tr class="ft-indent-2 ft-subtotal"><th scope="row"><span class="ft-label">图书与数字资源小计</span></th><td><span class="ft-value"><span class="ft-currency"></span><span class="ft-number">5,400.00</span></span></td><td><span class="ft-value"><span class="ft-currency"></span><span class="ft-number">5,160.00</span></span></td></tr>
+<tr class="ft-section"><th colspan="3"><span class="ft-label">配送与安装</span></th></tr>
+<tr class="ft-band ft-indent-1"><th scope="row"><span class="ft-label">运输配送</span></th><td><span class="ft-value"><span class="ft-currency"></span><span class="ft-number">800.00</span></span></td><td><span class="ft-value"><span class="ft-currency"></span><span class="ft-number">760.00</span></span></td></tr>
+<tr class="ft-indent-1"><th scope="row"><span class="ft-label">安装与调试服务（含家具组装、照明安装、现场整理及完工后的功能检查）</span></th><td><span class="ft-value"><span class="ft-currency"></span><span class="ft-number">1,200.00</span></span></td><td><span class="ft-value"><span class="ft-currency"></span><span class="ft-number">1,100.00</span></span></td></tr>
+<tr class="ft-band ft-indent-2 ft-subtotal"><th scope="row"><span class="ft-label">配送与安装小计</span></th><td><span class="ft-value"><span class="ft-currency"></span><span class="ft-number">2,000.00</span></span></td><td><span class="ft-value"><span class="ft-currency"></span><span class="ft-number">1,860.00</span></span></td></tr>
+<tr class="ft-section"><th colspan="3"><span class="ft-label">支出汇总</span></th></tr>
+<tr class="ft-band ft-result"><th scope="row"><span class="ft-label">调整前支出</span></th><td><span class="ft-value"><span class="ft-currency"></span><span class="ft-number">15,800.00</span></span></td><td><span class="ft-value"><span class="ft-currency"></span><span class="ft-number">15,050.00</span></span></td></tr>
+<tr class="ft-indent-1"><th scope="row"><span class="ft-label">退货退款</span></th><td><span class="ft-value"><span class="ft-currency"></span><span class="ft-number">0.00</span></span></td><td><span class="ft-value"><span class="ft-currency"></span><span class="ft-number ft-negative">(250.00)</span></span></td></tr>
+<tr class="ft-band ft-total"><th scope="row"><span class="ft-label">净支出合计</span></th><td><span class="ft-value"><span class="ft-currency"></span><span class="ft-number">15,800.00</span></span></td><td><span class="ft-value"><span class="ft-currency"></span><span class="ft-number">14,800.00</span></span></td></tr>
+</tbody>
+    </table>
+  </div>
+<p class="ft-footnote">注：以上均为虚构示例数据，不代表实际项目支出。括号表示退款抵减；金额保留两位小数。</p>
+</section>
+</body>
+</html>
